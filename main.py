@@ -26,8 +26,16 @@ def main() -> None:
     assert 1 <= len(words) <= 3, NAME
     assert 1 <= len(NAME) <= 60 and NAME.strip(), NAME
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(os.path.join(OUTPUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(OUTPUT_DIR, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(NAME + "\n")
+    # Round-trip validation: read the file back and re-check the gate
+    # on what was actually written, not just on the constant.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == NAME + "\n", repr(written)
+    assert 1 <= len(written.strip()) <= 60 and written.strip(), repr(written)
+    assert 1 <= len(written.strip().split()) <= 3, repr(written)
 
 
 if __name__ == "__main__":
